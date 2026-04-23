@@ -6,14 +6,9 @@
   const params = new URLSearchParams(window.location.search);
   const urls = (params.get('urls') || '').split('|').filter(Boolean);
 
-  // Open all extra tabs first
   urls.slice(1).forEach(url => window.open(url, '_blank'));
 
-  // Wait 10 seconds before redirecting current tab
-  // giving you time to click "Allow popups" in the address bar
-  setTimeout(() => {
-    window.location.href = urls[0];
-  }, 10000);
+  window.location.href = urls[0];
 </script>
 </body>
 </html>
