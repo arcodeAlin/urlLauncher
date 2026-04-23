@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>URL Launcher</title></head>
+<body>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const urls = (params.get('urls') || '').split('|').filter(Boolean);
+
+  if (urls.length === 1) {
+    window.location.href = urls[0];
+  } else {
+    urls.forEach((url, i) => {
+      if (i === 0) {
+        window.location.href = url;
+      } else {
+        window.open(url, '_blank');
+      }
+    });
+  }
+</script>
+</body>
+</html>
